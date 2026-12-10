@@ -58,7 +58,7 @@
 
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/WebGL.loader.js";
-      var config = {
+      var config = { autoSyncPersistentDataPath: true,
         arguments: [],
         dataUrl: buildUrl + "/WebGL.data.unityweb",
         frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb",
@@ -110,7 +110,7 @@
 
         // To lower canvas resolution on mobile devices to gain some
         // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
+        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
 
 
       } else {
@@ -133,7 +133,7 @@
           } else {
             loadingContainer.style.display = "none";
           }
-        }).then((unityInstance) => {
+        }).then((unityInstance) => { window.unityInstance = unityInstance;
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };
