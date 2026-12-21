@@ -1,0 +1,11 @@
+{
+  "name": "Interlagos à Noite",
+  "short_name": "Interlagos",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#070c14",
+  "theme_color": "#070c14",
+  "icons": [{ "src": "./simulador-icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

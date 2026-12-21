@@ -1,150 +1,163 @@
-<!DOCTYPE html>
-<html lang="en-us">
+<!doctype html>
+<html lang="pt-BR">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Simulador de Corrida</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Interlagos à Noite · Simulador de Fórmula</title>
+    <meta name="description" content="Três voltas, cinco carros, corrida de verdade: pneu, bateria, vácuo e asa móvel. Abre no celular e no computador." />
+    <meta name="theme-color" content="#070c14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./simulador.webmanifest" />
+    <link rel="icon" href="./simulador-icone.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/simulador-znF0U2Wz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/simulador-C1fviwCC.css">
   </head>
-  <body>
-    <div id="unity-container" class="unity-desktop">
-      <div id="unity-fullscreen-container">
-        <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
-        <div id="unity-loading-container">
-          <div id="unity-loading-bar">
-            <div id="unity-logo"></div>
-            <div id="unity-progress-bar-empty">
-              <div id="unity-progress-bar-full"></div>
-            </div>
-          </div>
+  <body class="tela-carga">
+    <canvas id="cena" aria-label="Corrida de Fórmula em Interlagos à noite"></canvas>
+
+    <section id="carga" role="status" aria-live="polite">
+      <p class="marca">Interlagos<br />à Noite</p>
+      <div class="barra" aria-hidden="true"><i id="carga-barra"></i></div>
+      <p id="carga-texto">Baixando o carro</p>
+    </section>
+
+    <main id="menu" aria-label="Menu">
+      <div class="menu-bloco">
+        <h1 class="marca">Interlagos<br />à Noite</h1>
+        <p class="lema">3 voltas. 5 carros. Você larga em último.</p>
+        <fieldset class="escolha" id="dificuldade">
+          <legend>Rivais</legend>
+          <div class="pilulas"></div>
+          <p class="dica" id="dificuldade-dica"></p>
+        </fieldset>
+        <div class="menu-acoes">
+          <button id="correr" class="botao-largar" type="button">Largar</button>
+          <button id="abrir-ajustes" class="botao-texto" type="button">Ajustes</button>
+        </div>
+        <p class="recorde" id="recorde"></p>
+      </div>
+    </main>
+
+    <dialog id="ajustes" aria-labelledby="ajustes-titulo">
+      <h2 id="ajustes-titulo">Ajustes</h2>
+      <div class="linhas">
+        <div class="linha">
+          <span>Direção no celular</span>
+          <div class="pilulas" data-pref="direcao" data-op="manche:Manche|inclinar:Inclinar o aparelho"></div>
+        </div>
+        <div class="linha">
+          <span>Pedais na tela</span>
+          <div class="pilulas" data-pref="pedais" data-op="false:Não|true:Sim"></div>
+        </div>
+        <div class="linha">
+          <span>Tamanho dos controles</span>
+          <div class="pilulas" data-pref="tamanho" data-op="0.85:Menor|1:Normal|1.18:Maior"></div>
+        </div>
+        <div class="linha">
+          <span>Linha de frenagem</span>
+          <div class="pilulas" data-pref="linha" data-op="true:Mostrar|false:Esconder"></div>
+        </div>
+        <div class="linha">
+          <span>Imagem</span>
+          <div class="pilulas" data-pref="qualidade" data-op="auto:Automática|leve:Leve|media:Média|alta:Alta"></div>
+        </div>
+        <div class="linha">
+          <span>Som</span>
+          <div class="pilulas" data-pref="mudo" data-op="false:Ligado|true:Mudo"></div>
         </div>
       </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Simulador de Corrida</div>
+      <details class="teclas">
+        <summary>Teclado e controle de videogame</summary>
+        <dl>
+          <div><dt>W S ou setas</dt><dd>acelerar e frear</dd></div>
+          <div><dt>A D ou setas</dt><dd>virar</dd></div>
+          <div><dt>E Q</dt><dd>subir e descer marcha (X volta ao automático)</dd></div>
+          <div><dt>1 2 3 ou Tab</dt><dd>Defesa, Moderado, Ataque</dd></div>
+          <div><dt>F</dt><dd>abrir a asa (DRS)</dd></div>
+          <div><dt>V</dt><dd>trocar câmera</dd></div>
+          <div><dt>R</dt><dd>voltar à pista</dd></div>
+          <div><dt>Controle</dt><dd>gatilhos nos pedais, ombros na marcha, B abre a asa, X troca o empenho</dd></div>
+        </dl>
+      </details>
+      <button class="botao-largar menor" id="fechar-ajustes" type="button">Pronto</button>
+    </dialog>
+
+    <div id="hud" aria-hidden="true">
+      <div class="placar">
+        <div class="placar-topo"><b id="pos">5</b><span id="pos-de">de 5</span><span class="voltas">Volta <b id="volta">1</b>/3</span></div>
+        <ol id="torre"></ol>
+      </div>
+
+      <div class="topo">
+        <div id="luzes" hidden><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="tempos"><b id="tempo-volta">0:00.0</b><span id="delta"></span></div>
+        <p id="radio" role="log"></p>
+      </div>
+
+      <div class="canto">
+        <canvas id="mapa" width="260" height="260"></canvas>
+        <button id="pausar" data-acao="pausa" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></button>
+        <button id="trocar-camera" data-acao="camera" type="button" aria-label="Trocar câmera"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.4" /></svg></button>
+      </div>
+
+      <div id="painel">
+        <div class="leds" id="leds"></div>
+        <div class="painel-meio">
+          <div class="lado" id="perto-e"></div>
+          <div class="vel"><b id="vel">0</b><span>km/h</span></div>
+          <div class="marcha"><b id="marcha">N</b><span id="cambio">auto</span></div>
+          <div class="pneus" id="pneus"><i></i><i></i><i></i><i></i></div>
+          <div class="lado" id="perto-d"></div>
+        </div>
+        <div class="medidores">
+          <div class="medidor bateria"><i id="bateria"></i><span>bateria</span></div>
+          <div class="medidor tanque"><i id="tanque"></i><em></em><span id="tanque-texto">combustível</span></div>
+        </div>
+      </div>
+
+      <button id="resgate" data-acao="voltar" type="button" hidden>Voltar à pista</button>
+    </div>
+
+    <div id="controles" aria-label="Controles de toque">
+      <div id="manche"><span class="seta c"></span><span class="seta b"></span><span class="seta e"></span><span class="seta d"></span><i class="pino"></i></div>
+      <button id="pedal-freio" type="button">Freio</button>
+      <button id="pedal-acel" type="button">Acelera</button>
+      <div class="direita">
+        <button id="drs" data-acao="drs" type="button"><b>DRS</b><span>fechada</span></button>
+        <button id="modo" data-acao="modo+" type="button"><span>empenho</span><b>Moderado</b></button>
+        <div id="alavanca" role="slider" aria-label="Marcha" aria-valuenow="1"><span>+</span><i class="pino"><b id="alavanca-marcha">1</b></i><span>−</span></div>
       </div>
     </div>
-    <script>
-      let canvas = document.querySelector("#unity-canvas");
-      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
+    <section id="pausa" class="folha" hidden aria-labelledby="pausa-titulo">
+      <h2 id="pausa-titulo">Corrida parada</h2>
+      <div class="coluna">
+        <button class="botao-largar menor" data-menu="seguir" type="button">Continuar</button>
+        <button class="botao-texto" data-menu="recomecar" type="button">Largar de novo</button>
+        <button class="botao-texto" data-menu="ajustes" type="button">Ajustes</button>
+        <button class="botao-texto" data-menu="sair" type="button">Sair da corrida</button>
+      </div>
+    </section>
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL.loader.js";
-      var config = { autoSyncPersistentDataPath: true,
-        arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
+    <section id="resultado" class="folha" hidden aria-labelledby="resultado-titulo">
+      <h2 id="resultado-titulo"></h2>
+      <p id="resultado-frase"></p>
+      <table>
+        <thead><tr><th></th><th>Piloto</th><th>Tempo</th><th>Melhor volta</th></tr></thead>
+        <tbody id="resultado-tabela"></tbody>
+      </table>
+      <div class="menu-acoes">
+        <button class="botao-largar menor" data-menu="recomecar" type="button">Correr de novo</button>
+        <button class="botao-texto" data-menu="sair" type="button">Menu</button>
+      </div>
+    </section>
 
-        // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
-        // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
-        // explicitly point to the element tree root that is displayed in fullscreen mode.
-        fullscreenElementID: "unity-fullscreen-container",
-
-        companyName: "DefaultCompany",
-        productName: "Simulador de Corrida",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
-      };
-
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
-
-
-      } else {
-        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "1280px";
-        fullscreenContainer.style.height = "720px";
-      }
-
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        const loadingContainer = document.querySelector("#unity-loading-container");
-        const progressBarFull = document.querySelector("#unity-progress-bar-full");
-
-        createUnityInstance(canvas, config, (progress) => {
-          if (progress < 1) {
-            loadingContainer.style.display = "block";
-            progressBarFull.style.width = 100 * progress + "%";
-          } else {
-            loadingContainer.style.display = "none";
-          }
-        }).then((unityInstance) => { window.unityInstance = unityInstance;
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
-
-    </script>
+    <div id="girar"><svg viewBox="0 0 64 64"><rect x="20" y="8" width="24" height="44" rx="4" /><path d="M50 30a20 20 0 0 1-14 26M36 56l6-5M36 56l6 4" /></svg><p>Gire o celular de lado</p></div>
+    <p id="falha" hidden></p>
   </body>
 </html>
