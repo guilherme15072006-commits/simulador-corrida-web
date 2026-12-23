@@ -14,8 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/simulador-znF0U2Wz.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/simulador-C1fviwCC.css">
+    <script type="module" crossorigin src="./assets/simulador-CYvSPe6P.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/simulador-Dhuhrwh1.css">
   </head>
   <body class="tela-carga">
     <canvas id="cena" aria-label="Corrida de Fórmula em Interlagos à noite"></canvas>
@@ -63,6 +63,10 @@
           <div class="pilulas" data-pref="linha" data-op="true:Mostrar|false:Esconder"></div>
         </div>
         <div class="linha">
+          <span>Dano na batida</span>
+          <div class="pilulas" data-pref="dano" data-op="true:Muda a direção|false:Só amassa"></div>
+        </div>
+        <div class="linha">
           <span>Imagem</span>
           <div class="pilulas" data-pref="qualidade" data-op="auto:Automática|leve:Leve|media:Média|alta:Alta"></div>
         </div>
@@ -80,7 +84,7 @@
           <div><dt>1 2 3 ou Tab</dt><dd>Defesa, Moderado, Ataque</dd></div>
           <div><dt>F</dt><dd>abrir a asa (DRS)</dd></div>
           <div><dt>V</dt><dd>trocar câmera</dd></div>
-          <div><dt>R</dt><dd>voltar à pista</dd></div>
+          <div><dt>R</dt><dd>consertar o carro ou voltar à pista</dd></div>
           <div><dt>Controle</dt><dd>gatilhos nos pedais, ombros na marcha, B abre a asa, X troca o empenho</dd></div>
         </dl>
       </details>
@@ -120,6 +124,11 @@
         </div>
       </div>
 
+      <button id="dano" data-acao="voltar" type="button" hidden>
+        <svg viewBox="0 0 32 58" aria-hidden="true"><path class="as" d="M13 9h6l1.500 14h3l1 17-4 6h-9l-4-6 1-17h3z" /><path class="ae" d="M15 3H2v6h13z" /><path class="ad" d="M17 3h13v6H17z" /><path class="at" d="M5 49h22v6H5z" /><rect class="r0" x="2" y="12" width="6" height="11" rx="2" /><rect class="r1" x="24" y="12" width="6" height="11" rx="2" /><rect class="r2" x="1" y="35" width="7" height="12" rx="2" /><rect class="r3" x="24" y="35" width="7" height="12" rx="2" /></svg>
+        <b>Consertar</b><span>6 s</span>
+      </button>
+      <div id="oficina" hidden><b>6</b><span>Consertando o carro</span></div>
       <button id="resgate" data-acao="voltar" type="button" hidden>Voltar à pista</button>
     </div>
 
