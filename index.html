@@ -14,26 +14,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/simulador-CYvSPe6P.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/simulador-Dhuhrwh1.css">
+    <script type="module" crossorigin src="./assets/simulador-Dr0RnFZe.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/simulador-D41faOOo.css">
   </head>
   <body class="tela-carga">
     <canvas id="cena" aria-label="Corrida de Fórmula em Interlagos à noite"></canvas>
 
     <section id="carga" role="status" aria-live="polite">
-      <p class="marca">Interlagos<br />à Noite</p>
+      <p class="marca">Interlagos <br />à Noite</p>
       <div class="barra" aria-hidden="true"><i id="carga-barra"></i></div>
       <p id="carga-texto">Baixando o carro</p>
     </section>
 
     <main id="menu" aria-label="Menu">
       <div class="menu-bloco">
-        <h1 class="marca">Interlagos<br />à Noite</h1>
+        <h1 class="marca">Interlagos <br />à Noite</h1>
         <p class="lema">3 voltas. 5 carros. Você larga em último.</p>
         <fieldset class="escolha" id="dificuldade">
           <legend>Rivais</legend>
           <div class="pilulas"></div>
           <p class="dica" id="dificuldade-dica"></p>
+        </fieldset>
+        <fieldset class="escolha">
+          <legend>Pista</legend>
+          <div class="pilulas" data-pref="tempo" data-op="chuva:Na chuva|seco:Seca"></div>
         </fieldset>
         <div class="menu-acoes">
           <button id="correr" class="botao-largar" type="button">Largar</button>
