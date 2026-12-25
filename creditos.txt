@@ -1,0 +1,6 @@
+Interlagos à Noite usa, com gratidão:
+
+three.js, three.js authors (licença MIT): https://github.com/mrdoob/three.js
+three.quarks, Forrest Sun e colaboradores (licença MIT): https://github.com/Alchemist0823/three.quarks
+Barlow Condensed, The Barlow Project Authors (SIL Open Font License 1.1, texto em LICENCA-OFL.txt): https://github.com/jpt/barlow
+Céus e texturas do Poly Haven e do ambientCG (CC0 1.0): https://polyhaven.com e https://ambientcg.com
